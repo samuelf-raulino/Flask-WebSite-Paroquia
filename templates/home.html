@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Igreja</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(180deg, #87cefa, #e0f7ff);
+    color: #003049;
+}
+
+/* Navbar estilo vidro */
+.navbar {
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.25);
+    padding: 15px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    border-bottom: 1px solid rgba(255,255,255,0.4);
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #003049;
+    padding: 10px 15px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #ffffff, #cdefff);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(180deg, #e6faff, #a8e6ff);
+}
+
+/* Container */
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* Cards estilo vidro + brilho */
+.card {
+    background: rgba(255,255,255,0.35);
+    backdrop-filter: blur(12px);
+    padding: 20px;
+    border-radius: 18px;
+    margin-bottom: 20px;
+    box-shadow: 
+        inset 0 0 20px rgba(255,255,255,0.6),
+        0 10px 25px rgba(0, 120, 200, 0.2);
+    transition: 0.3s;
+    border: 1px solid rgba(255,255,255,0.5);
+}
+
+.card:hover {
+    transform: scale(1.03);
+    box-shadow: 
+        inset 0 0 25px rgba(255,255,255,0.9),
+        0 15px 35px rgba(0, 150, 255, 0.3);
+}
+
+/* Links dentro dos cards */
+.card a {
+    display: block;
+    text-decoration: none;
+    color: #003049;
+}
+
+/* Títulos */
+h1 {
+    margin-bottom: 10px;
+    text-shadow: 0 2px 5px rgba(255,255,255,0.8);
+}
+
+/* Texto */
+p {
+    color: #005f73;
+}
+
+/* Efeito de bolhas decorativas */
+body::before {
+    content: "";
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255,255,255,0.6), transparent);
+    top: 10%;
+    left: 10%;
+    border-radius: 50%;
+    filter: blur(30px);
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(0,200,255,0.3), transparent);
+    bottom: 10%;
+    right: 10%;
+    border-radius: 50%;
+    filter: blur(40px);
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <a href="/home">Home</a>
+    <a href="/arquidiocese">Arquidiocese</a>
+    <a href="/bispo">Bispo</a>
+    <a href="/historia">História</a>
+    <a href="/eventos">Eventos</a>
+    <a href="/noticias">Notícias</a> <!-- ✅ ADICIONADO -->
+
+    {% if usuario == None %}
+        <a href="/login">Entrar</a>
+        <a href="/cadastro">Cadastrar</a>
+    {% else %}
+        <a href="/logout">Logout</a>
+    {% endif %}
+</div>
+
+<!-- Conteúdo -->
+<div class="container">
+    <h1>Bem-vindo {{usuario}}</h1>
+
+    <div class="card">
+        <a href="/confissoes">
+            <h1>Confissões</h1>
+            <p>Terça a Sexta (09:00 às 11:00) e (14:30 às 16:30)</p>
+        </a>
+    </div>
+
+    <div class="card">
+        <a href="/missas">
+            <h1>Missas</h1>
+            <p>Terça a Sexta (09:00 e 19:30)</p>
+        </a>
+    </div>
+
+    <div class="card">
+        <a href="/secretaria">
+            <h1>Secretaria</h1>
+            <p>
+                Segunda a Sexta (08:00 às 12:00) e (13:00 às 17:00)<br>
+                Sábado (08:00 às 12:00)
+            </p>
+        </a>
+    </div>
+
+</div>
+
+</body>
+</html>

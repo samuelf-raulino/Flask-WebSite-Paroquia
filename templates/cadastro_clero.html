@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cadastro</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(180deg, #87cefa, #e0f7ff);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Card vidro */
+.container {
+    background: rgba(255,255,255,0.35);
+    backdrop-filter: blur(12px);
+    padding: 30px;
+    border-radius: 20px;
+    width: 320px;
+    border: 1px solid rgba(255,255,255,0.5);
+    box-shadow: 
+        inset 0 0 25px rgba(255,255,255,0.6),
+        0 15px 35px rgba(0, 120, 200, 0.2);
+}
+
+/* Título */
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #003049;
+    text-shadow: 0 2px 6px rgba(255,255,255,0.8);
+}
+
+/* Form */
+.form-group {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    margin-bottom: 5px;
+    color: #004e64;
+    font-weight: 500;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    background: rgba(255,255,255,0.7);
+    box-shadow: inset 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Botão */
+button {
+    width: 100%;
+    padding: 12px;
+    margin-top: 10px;
+    border-radius: 12px;
+    border: none;
+    background: linear-gradient(180deg, #ffffff, #cdefff);
+    color: #003049;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(180deg, #e6faff, #a8e6ff);
+}
+
+/* Mensagens flash */
+.sucesso {
+    color: green;
+    text-align: center;
+    margin-top: 10px;
+}
+
+.erro {
+    color: red;
+    text-align: center;
+    margin-top: 10px;
+}
+
+/* Bolhas */
+body::before {
+    content: "";
+    position: fixed;
+    width: 250px;
+    height: 250px;
+    background: radial-gradient(circle, rgba(255,255,255,0.6), transparent);
+    top: 10%;
+    left: 10%;
+    border-radius: 50%;
+    filter: blur(30px);
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(0,200,255,0.3), transparent);
+    bottom: 10%;
+    right: 10%;
+    border-radius: 50%;
+    filter: blur(40px);
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Cadastro</h2>
+
+    <form method="POST">
+        
+        <div class="form-group">
+            <label for="nome">Nome:</label>
+            <input type="text" id="nome" name="nome" required>
+        </div>
+
+        <div class="form-group">
+            <label for="status">Status:</label>
+            <input type="text" id="status" name="status" required>
+        </div>
+
+        <div class="form-group">
+            <label for="cpf">CPF:</label>
+            <input type="text" id="cpf" name="cpf" required>
+        </div>
+
+        <div class="form-group">
+            <label for="senha">Senha:</label>
+            <input type="password" id="senha" name="senha" required>
+        </div>
+
+        <button type="submit">Enviar</button>
+
+    </form>
+
+    {% with mensagens = get_flashed_messages(with_categories = true) %}
+      {% if mensagens %}
+        {% for categoria, msg in mensagens %}
+          <p class="{{ categoria }}">{{ msg }}</p>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+</div>
+
+</body>
+</html>

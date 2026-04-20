@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arquidiocese de Florianópolis</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(180deg, #87cefa, #e0f7ff);
+    color: #003049;
+}
+
+/* Navbar estilo vidro */
+.navbar {
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.25);
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid rgba(255,255,255,0.4);
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #003049;
+    margin: 0 10px;
+    padding: 10px 15px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #ffffff, #cdefff);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(180deg, #e6faff, #a8e6ff);
+}
+
+/* Container */
+.container {
+    max-width: 900px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* Card estilo vidro */
+.card {
+    background: rgba(255,255,255,0.35);
+    backdrop-filter: blur(12px);
+    padding: 30px;
+    border-radius: 20px;
+    line-height: 1.7;
+    border: 1px solid rgba(255,255,255,0.5);
+    box-shadow: 
+        inset 0 0 25px rgba(255,255,255,0.6),
+        0 15px 35px rgba(0, 120, 200, 0.2);
+}
+
+/* Título */
+h1 {
+    margin-top: 0;
+    text-align: center;
+    text-shadow: 0 2px 6px rgba(255,255,255,0.8);
+}
+
+/* Texto */
+p {
+    color: #005f73;
+}
+
+/* Fundo com bolhas */
+body::before {
+    content: "";
+    position: fixed;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(255,255,255,0.6), transparent);
+    top: 10%;
+    left: 10%;
+    border-radius: 50%;
+    filter: blur(30px);
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(0,200,255,0.3), transparent);
+    bottom: 10%;
+    right: 10%;
+    border-radius: 50%;
+    filter: blur(40px);
+}
+</style>
+</head>
+
+<body>
+<div class="navbar">
+    <a href="/home">Home</a>
+    <a href="/arquidiocese">Arquidiocese</a>
+    <a href="/bispo">Bispo</a>
+    <a href="/historia">História</a>
+    <a href="/eventos">Eventos</a>
+    <a href="/noticias">Notícias</a> <!-- ✅ ADICIONADO -->
+
+    {% if usuario == None %}
+        <a href="/login">Entrar</a>
+        <a href="/cadastro">Cadastrar</a>
+    {% else %}
+        <a href="/logout">Logout</a>
+    {% endif %}
+</div>
+
+<!-- Conteúdo -->
+<div class="container">
+    <div class="card">
+        <h1>História da Arquidiocese de Florianópolis</h1>
+
+        <p>
+            A Arquidiocese de Florianópolis tem suas origens no século XIX, quando foi criada como Diocese de Santa Catarina em 1908, desmembrada da Diocese de Curitiba. Sua criação marcou um importante passo para a organização da Igreja Católica na região sul do Brasil.
+        </p>
+
+        <p>
+            Em 1927, a diocese foi elevada à categoria de arquidiocese, tornando-se sede metropolitana. A partir desse momento, passou a exercer maior influência pastoral e administrativa sobre outras dioceses da região.
+        </p>
+
+        <p>
+            Ao longo dos anos, a Arquidiocese desempenhou um papel fundamental no desenvolvimento religioso, social e cultural de Santa Catarina, promovendo ações pastorais, educativas e sociais voltadas à comunidade.
+        </p>
+
+        <p>
+            A Catedral Metropolitana de Florianópolis, dedicada a Nossa Senhora do Desterro, é um dos principais símbolos da fé católica na capital catarinense e centro das atividades litúrgicas da arquidiocese.
+        </p>
+
+        <p>
+            Hoje, a Arquidiocese continua sua missão de evangelização, atuando em diversas paróquias, comunidades e movimentos, mantendo viva a tradição e a fé do povo catarinense.
+        </p>
+    </div>
+</div>
+
+</body>
+</html>

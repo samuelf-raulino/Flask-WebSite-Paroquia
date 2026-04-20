@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Confissões</title>
+
+<style>
+.navbar {
+    backdrop-filter: blur(10px);
+    background: rgba(255,255,255,0.25);
+    padding: 15px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    border-bottom: 1px solid rgba(255,255,255,0.4);
+}
+
+.navbar a {
+    text-decoration: none;
+    color: #003049;
+    padding: 10px 15px;
+    border-radius: 12px;
+    background: linear-gradient(180deg, #ffffff, #cdefff);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+    transition: 0.3s;
+}
+
+.navbar a:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(180deg, #e6faff, #a8e6ff);
+}
+body {
+    margin: 0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(to bottom, #dff6ff, #a6dfff);
+}
+
+/* Container */
+.container {
+    max-width: 800px;
+    margin: 40px auto;
+    padding: 20px;
+}
+
+/* Card estilo vidro */
+.card {
+    background: rgba(255, 255, 255, 0.4);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 20px;
+    margin-bottom: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    border: 1px solid rgba(255,255,255,0.6);
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: scale(1.02);
+}
+
+/* Título */
+.card h1 {
+    margin: 0;
+    color: #0a3d62;
+}
+
+/* Texto */
+.card p {
+    margin: 5px 0;
+    color: #1e3799;
+}
+
+/* Botão estilo aero */
+button {
+    margin-top: 10px;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(to bottom, #6dd5fa, #2980b9);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: 0.2s;
+}
+
+button:hover {
+    background: linear-gradient(to bottom, #89f7fe, #1c6ea4);
+    transform: translateY(-2px);
+}
+
+/* Destaque quando não tem padre */
+.sem-padre {
+    border-left: 5px solid #00c853;
+}
+
+/* Destaque quando tem padre */
+.com-padre {
+    border-left: 5px solid #2962ff;
+}
+
+</style>
+</head>
+
+<body>
+<div class="navbar">
+    <a href="/home">Home</a>
+    <a href="/arquidiocese">Arquidiocese</a>
+    <a href="/bispo">Bispo</a>
+    <a href="/historia">História</a>
+    <a href="/eventos">Eventos</a>
+    <a href="/noticias">Notícias</a> <!-- ✅ ADICIONADO -->
+
+    {% if usuario == None %}
+        <a href="/login">Entrar</a>
+        <a href="/cadastro">Cadastrar</a>
+    {% else %}
+        <a href="/logout">Logout</a>
+    {% endif %}
+</div>
+<div class="container">
+
+{% for missa in missas %}
+<div class="card {% if missa[3] == 'Sem Padre' %}sem-padre{% else %}com-padre{% endif %}">
+
+    <h1>{{ missa[1] }}</h1>
+    <p><strong>Status:</strong> {{ missa[2] }}</p>
+    <p><strong>Clero:</strong> {{ missa[3] }}</p>
+
+    {% if missa[3] == "Sem Padre" %}
+    <form method="POST">
+        <input type="hidden" name="id_missa" value="{{ missa[0] }}">
+        <input type="hidden" name="clero" value="{{ padre }}">
+        <button type="submit">Celebrar Missa</button>
+    </form>
+
+    {% elif padre == missa[3] %}
+    <form method="POST">
+        <input type="hidden" name="id_missa" value="{{ missa[0] }}">
+        <input type="hidden" name="clero" value="{{ padre }}">
+        <input type="hidden" name="padre_antigo" value="{{ missa[3] }}">
+        <button type="submit">Remover</button>
+    </form>
+    {% endif %}
+
+    <p><strong>Horário:</strong> {{ missa[4] }}</p>
+    <p><strong>Evento:</strong> {{ missa[5] }}</p>
+</div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>
